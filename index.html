@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weihnachts-Stadt-Land-Vollpfosten</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #102b20;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    color: #e8c66c;
+    font-size: 32px;
+}
+
+header p {
+    color: #c6d9cc;
+}
+
+.game {
+    max-width: 950px;
+    margin: auto;
+    background: #193c2c;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #52735a;
+}
+
+.top {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #922b32;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.info {
+    text-align: center;
+}
+
+.info h2 {
+    font-size: 38px;
+    color: #ffe49a;
+    margin: 8px;
+}
+
+button {
+    border: none;
+    padding: 14px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    background: #e8c66c;
+    color: #193c2c;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.player {
+    margin-top: 20px;
+}
+
+.player input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: #102b20;
+    border: 1px solid #66836c;
+    color: white;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.category {
+    background: #254a37;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.category label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #f0d98e;
+}
+
+.category input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #66836c;
+    border-radius: 7px;
+    background: #102b20;
+    color: white;
+    outline: none;
+}
+
+.category input:disabled {
+    opacity: 0.7;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+#countdown {
+    display: none;
+    text-align: center;
+    font-size: 90px;
+    font-weight: bold;
+    color: #ffe49a;
+    padding: 25px;
+}
+
+#status {
+    text-align: center;
+    color: #ffe49a;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+#review {
+    display: none;
+    margin-top: 30px;
+}
+
+.review-title {
+    text-align: center;
+    color: #ffe49a;
+    font-size: 26px;
+}
+
+.review-item {
+    background: #254a37;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.review-item strong {
+    color: #e8c66c;
+}
+
+.review-item p {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:600px) {
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    #countdown {
+        font-size: 65px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    header, .top, .player, .actions, #countdown, #status {
+        display: none !important;
+    }
+
+    .game {
+        background: white;
+        border: none;
+    }
+
+    #review {
+        display: block !important;
+    }
+
+    .review-item {
+        background: white;
+        border: 1px solid #999;
+        color: black;
+        break-inside: avoid;
+    }
+
+    .review-item strong {
+        color: black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎄 Weihnachts-Stadt-Land-Vollpfosten 🎄</h1>
+    <p>Das große Weihnachts-Wortspiel!</p>
+</header>
+
+<main class="game">
+
+    <div class="top">
+
+        <div class="info">
+            Buchstabe
+            <h2 id="letter">?</h2>
+        </div>
+
+        <div class="info">
+            Zeit
+            <h2 id="timer">60</h2>
+        </div>
+
+        <button id="startButton" onclick="startGame()">
+            🎄 Spiel starten
+        </button>
+
+    </div>
+
+    <div class="player">
+        <label>Spielername</label>
+        <input id="playerName" placeholder="Dein Name">
+    </div>
+
+    <div id="countdown"></div>
+
+    <div class="categories" id="categories"></div>
+
+    <div id="status">
+        Bereit für die nächste Weihnachtsrunde?
+    </div>
+
+    <div class="actions">
+
+        <button id="newButton" onclick="newGame()">
+            🔄 Neue Runde
+        </button>
+
+        <button id="printButton" onclick="window.print()"
+                class="hidden">
+            🖨️ Antworten drucken
+        </button>
+
+    </div>
+
+    <section id="review">
+
+        <h2 class="review-title">
+            🎁 Eure Antworten
+        </h2>
+
+        <p style="text-align:center">
+            Vergleicht eure Wörter und schreibt eure Punkte
+            auf euren Spielzettel!
+        </p>
+
+        <div id="answersList"></div>
+
+    </section>
+
+</main>
+
+<script>
+
+const categories = [
+    "Stadt",
+    "Land",
+    "Weihnachtsfilm",
+    "Weihnachtslied",
+    "Geschenk",
+    "Weihnachtsessen",
+    "Süßigkeit",
+    "Etwas Rotes",
+    "Etwas Grünes",
+    "Etwas im Schnee",
+    "Weihnachtsfigur",
+    "Vollpfosten-Antwort"
+];
+
+let currentLetter = "";
+let time = 60;
+let timerInterval = null;
+let countdownInterval = null;
+let playing = false;
+let countdownRunning = false;
+
+const letters = "ABCDEFGHIJKLMNOPRSTUVWZ";
+
+const container = document.getElementById("categories");
+
+// Kategorien erstellen
+
+categories.forEach((name, i) => {
+
+    container.innerHTML += `
+        <div class="category">
+            <label>${name}</label>
+            <input
+                type="text"
+                id="answer${i}"
+                placeholder="Dein Wort..."
+                disabled
+                autocomplete="off"
+            >
+        </div>
+    `;
+
+});
+
+// Zufälligen Buchstaben auswählen
+
+function randomLetter() {
+
+    return letters[
+        Math.floor(Math.random() * letters.length)
+    ];
+
+}
+
+// Spiel starten
+
+function startGame() {
+
+    if (playing || countdownRunning) return;
+
+    currentLetter = randomLetter();
+
+    document.getElementById("letter").textContent =
+        currentLetter;
+
+    document.getElementById("startButton").disabled = true;
+    document.getElementById("playerName").disabled = true;
+
+    document.getElementById("review").style.display = "none";
+    document.getElementById("printButton").classList.add("hidden");
+
+    categories.forEach((_, i) => {
+
+        const input = document.getElementById("answer" + i);
+
+        input.value = "";
+        input.disabled = true;
+
+    });
+
+    let count = 3;
+
+    const countdown = document.getElementById("countdown");
+
+    countdown.style.display = "block";
+    countdown.textContent = count;
+
+    document.getElementById("status").textContent =
+        "Macht euch bereit!";
+
+    countdownRunning = true;
+
+    countdownInterval = setInterval(() => {
+
+        count--;
+
+        if (count > 0) {
+
+            countdown.textContent = count;
+
+        } else {
+
+            clearInterval(countdownInterval);
+
+            countdown.style.display = "none";
+
+            countdownRunning = false;
+
+            beginRound();
+
+        }
+
+    }, 1000);
+
+}
+
+// Eigentliche Runde
+
+function beginRound() {
+
+    playing = true;
+
+    time = 60;
+
+    document.getElementById("timer").textContent = time;
+
+    document.getElementById("status").textContent =
+        "🎄 LOS! Tragt eure Wörter ein!";
+
+    categories.forEach((_, i) => {
+
+        const input = document.getElementById("answer" + i);
+
+        input.disabled = false;
+
+    });
+
+    document.getElementById("answer0").focus();
+
+    timerInterval = setInterval(() => {
+
+        time--;
+
+        document.getElementById("timer").textContent = time;
+
+        if (time <= 0) {
+
+            finishGame();
+
+        }
+
+    }, 1000);
+
+}
+
+// Runde beenden
+
+function finishGame() {
+
+    if (!playing) return;
+
+    playing = false;
+
+    clearInterval(timerInterval);
+
+    document.getElementById("timer").textContent = "0";
+
+    document.getElementById("status").textContent =
+        "🎁 ZEIT VORBEI! Hier sind alle eure Antworten!";
+
+    categories.forEach((_, i) => {
+
+        document.getElementById("answer" + i).disabled = true;
+
+    });
+
+    showAnswers();
+
+}
+
+// Alle Antworten anzeigen
+
+function showAnswers() {
+
+    const list = document.getElementById("answersList");
+
+    list.innerHTML = "";
+
+    categories.forEach((category, i) => {
+
+        const answer =
+            document.getElementById("answer" + i).value.trim();
+
+        const item = document.createElement("div");
+
+        item.className = "review-item";
+
+        const title = document.createElement("strong");
+        title.textContent = category;
+
+        const word = document.createElement("p");
+        word.textContent = answer || "Keine Antwort";
+
+        item.appendChild(title);
+        item.appendChild(word);
+
+        list.appendChild(item);
+
+    });
+
+    document.getElementById("review").style.display = "block";
+
+    document.getElementById("printButton")
+        .classList.remove("hidden");
+
+    document.getElementById("startButton").disabled = false;
+
+    document.getElementById("playerName").disabled = false;
+
+}
+
+// Neue Runde
+
+function newGame() {
+
+    clearInterval(timerInterval);
+    clearInterval(countdownInterval);
+
+    playing = false;
+    countdownRunning = false;
+
+    time = 60;
+
+    document.getElementById("letter").textContent = "?";
+    document.getElementById("timer").textContent = "60";
+
+    document.getElementById("countdown").style.display = "none";
+
+    document.getElementById("review").style.display = "none";
+
+    document.getElementById("printButton")
+        .classList.add("hidden");
+
+    document.getElementById("startButton").disabled = false;
+    document.getElementById("playerName").disabled = false;
+
+    document.getElementById("status").textContent =
+        "Bereit für eine neue Weihnachtsrunde?";
+
+    categories.forEach((_, i) => {
+
+        const input = document.getElementById("answer" + i);
+
+        input.value = "";
+        input.disabled = true;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
